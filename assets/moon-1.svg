@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0E2420"/><stop offset="1" stop-color="#08130F"/></linearGradient>
+</defs>
+<rect width="440" height="200" rx="14" fill="url(#bg)"/>
+<rect x="0.5" y="0.5" width="439" height="199" rx="14" fill="none" stroke="#1F3A34"/>
+<circle cx="76.6" cy="135.7" r="0.9" fill="#FFFFFF" opacity="0.51"><animate attributeName="opacity" values="0.51;1;0.1;0.51" dur="4.4s" begin="-3.5s" repeatCount="indefinite"/></circle>
+<circle cx="225.3" cy="101.0" r="0.7" fill="#FFFFFF" opacity="0.68"><animate attributeName="opacity" values="0.68;1;0.1;0.68" dur="4.8s" begin="-2.1s" repeatCount="indefinite"/></circle>
+<circle cx="68.0" cy="147.2" r="0.7" fill="#FFFFFF" opacity="0.63"/>
+<circle cx="432.0" cy="150.9" r="1.2" fill="#FFFFFF" opacity="0.59"><animate attributeName="opacity" values="0.59;1;0.1;0.59" dur="3.0s" begin="-1.5s" repeatCount="indefinite"/></circle>
+<circle cx="55.6" cy="185.0" r="0.9" fill="#FFFFFF" opacity="0.26"/>
+<circle cx="43.9" cy="158.0" r="0.5" fill="#FFFFFF" opacity="0.50"/>
+<circle cx="152.8" cy="97.1" r="0.7" fill="#FFFFFF" opacity="0.62"/>
+<circle cx="357.0" cy="20.0" r="0.7" fill="#FFFFFF" opacity="0.36"/>
+<circle cx="388.6" cy="147.9" r="0.5" fill="#FFFFFF" opacity="0.32"/>
+<circle cx="360.0" cy="43.8" r="0.7" fill="#FFFFFF" opacity="0.74"/>
+<circle cx="162.3" cy="90.8" r="1.2" fill="#FFFFFF" opacity="0.42"/>
+<circle cx="119.7" cy="162.8" r="0.7" fill="#FFFFFF" opacity="0.64"/>
+<circle cx="218.3" cy="98.4" r="0.7" fill="#FFFFFF" opacity="0.56"/>
+<circle cx="425.4" cy="27.2" r="0.7" fill="#FFFFFF" opacity="0.59"/>
+<circle cx="148.3" cy="149.2" r="0.9" fill="#FFFFFF" opacity="0.39"><animate attributeName="opacity" values="0.39;1;0.1;0.39" dur="4.8s" begin="-0.8s" repeatCount="indefinite"/></circle>
+<circle cx="189.5" cy="36.1" r="0.5" fill="#FFFFFF" opacity="0.62"/>
+<circle cx="416.1" cy="82.5" r="0.7" fill="#FFFFFF" opacity="0.78"/>
+<circle cx="384.0" cy="98.3" r="1.2" fill="#FFFFFF" opacity="0.62"/>
+<circle cx="111.2" cy="111.6" r="1.2" fill="#FFFFFF" opacity="0.69"/>
+<circle cx="212.8" cy="163.4" r="0.5" fill="#FFFFFF" opacity="0.72"/>
+<circle cx="20.9" cy="52.7" r="1.2" fill="#FFFFFF" opacity="0.29"/>
+<circle cx="390.8" cy="190.9" r="1.2" fill="#FFFFFF" opacity="0.28"><animate attributeName="opacity" values="0.28;1;0.1;0.28" dur="4.0s" begin="-3.6s" repeatCount="indefinite"/></circle>
+<circle cx="211.0" cy="185.1" r="0.9" fill="#FFFFFF" opacity="0.69"/>
+<circle cx="263.4" cy="86.1" r="1.2" fill="#FFFFFF" opacity="0.42"/>
+<circle cx="124.1" cy="150.4" r="0.5" fill="#FFFFFF" opacity="0.46"><animate attributeName="opacity" values="0.46;1;0.1;0.46" dur="4.1s" begin="-1.1s" repeatCount="indefinite"/></circle>
+<circle cx="145.6" cy="53.0" r="1.2" fill="#FFFFFF" opacity="0.39"/>
+<circle cx="416.3" cy="176.3" r="0.7" fill="#FFFFFF" opacity="0.33"/>
+<circle cx="85.9" cy="126.6" r="0.7" fill="#FFFFFF" opacity="0.29"><animate attributeName="opacity" values="0.29;1;0.1;0.29" dur="2.8s" begin="-0.9s" repeatCount="indefinite"/></circle>
+<text x="24" y="38" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="2.5" fill="#F2C94C" text-anchor="start">MOON 01</text>
+<g transform="translate(404 33)"><circle r="8" fill="#A97BFF"/><ellipse rx="15" ry="4" fill="none" stroke="#C9B3FF" stroke-width="1.4" transform="rotate(-12)"/></g>
+<text x="24" y="72" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#E6F4EE">Tidyra</text>
+<text x="24" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#B9CDC6">Understand your Android storage. Decide what goes.</text>
+<text x="24" y="119" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#B9CDC6">Nothing happens without your approval. On-device AI,</text>
+<text x="24" y="138" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#B9CDC6">no ads, no trackers.</text>
+<text x="24" y="178" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="400" letter-spacing="0.5" fill="#8AA39B" text-anchor="start">★ 1   ⑂ 0</text>
+<rect x="110" y="164" width="72" height="20" rx="4" fill="#A97BFF" fill-opacity="0.16" stroke="#A97BFF" stroke-opacity="0.6"/><circle cx="121" cy="174" r="4" fill="#A97BFF"/><text x="131" y="178" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#E6F4EE">Kotlin</text>
+</svg>
