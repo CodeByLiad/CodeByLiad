@@ -20,17 +20,23 @@
 
 <h2>What teams can evaluate quickly</h2>
 
+<div align="center">
+
 <table width="100%">
 <tr>
-<td width="33%" valign="top"><h3>Role fit</h3><p>Frontend or full-stack engineer · Kotlin · Dart · HTML</p></td>
-<td width="33%" valign="top"><h3>Public proof</h3><p>13 repositories · 1 stars</p></td>
-<td width="33%" valign="top"><h3>Momentum</h3><p>383 contributions · 49 active days</p></td>
+<td width="33%" align="center" valign="top"><h3>Role fit</h3><p>Frontend or full-stack engineer · Kotlin · Dart · HTML</p></td>
+<td width="33%" align="center" valign="top"><h3>Public proof</h3><p>13 repositories · 1 stars</p></td>
+<td width="33%" align="center" valign="top"><h3>Momentum</h3><p>383 contributions · 49 active days</p></td>
 </tr>
 </table>
 
-<p><sub>JUNIOR DEVELOPER | LEARNING BY BUILDING</sub></p>
+</div>
+
+<p align="center"><sub>JUNIOR DEVELOPER | LEARNING BY BUILDING</sub></p>
 
 <h2>Proof at a glance</h2>
+
+<div align="center">
 
 <table width="100%">
 <tr>
@@ -40,6 +46,8 @@
 <td width="25%" align="center"><strong>0</strong><br /><sub>Followers</sub></td>
 </tr>
 </table>
+
+</div>
 
 <p align="center">
 <picture>
@@ -84,15 +92,6 @@
 </picture>
 </p>
 
-<table width="100%">
-<tr>
-<td width="20%" align="center"><strong>Kotlin</strong><br /><sub>51% of public code</sub></td>
-<td width="20%" align="center"><strong>Dart</strong><br /><sub>34% of public code</sub></td>
-<td width="20%" align="center"><strong>HTML</strong><br /><sub>8% of public code</sub></td>
-<td width="20%" align="center"><strong>TypeScript</strong><br /><sub>4% of public code</sub></td>
-<td width="20%" align="center"><strong>C++</strong><br /><sub>1% of public code</sub></td>
-</tr>
-</table>
 
 <h2>Consistency signal</h2>
 
@@ -105,9 +104,13 @@
 
 <hr />
 
+<div align="center">
+
 <table width="100%">
 <tr>
-<td width="62%" valign="middle"><h2>Let’s talk about the next build</h2><p>Open to thoughtful teams, ambitious products, and useful engineering work.</p></td>
-<td width="38%" valign="middle" align="right"><a href="https://github.com/codebyliad">GitHub</a><br /><a href="mailto:mdliad.se@gmail.com">mdliad.se@gmail.com</a></td>
+<td width="62%" align="center" valign="middle"><h2>Let’s talk about the next build</h2><p>Open to thoughtful teams, ambitious products, and useful engineering work.</p></td>
+<td width="38%" valign="middle" align="center"><a href="https://github.com/codebyliad">GitHub</a><br /><a href="mailto:mdliad.se@gmail.com">mdliad.se@gmail.com</a></td>
 </tr>
 </table>
+
+</div>
