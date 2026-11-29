@@ -168,10 +168,14 @@ def fetch():
           date contributionCount contributionLevel}}}}}}"""
         res = api("https://api.github.com/graphql",
                   {"query": query, "variables": {"login": LOGIN}})
-        calendar = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        user_data = (res.get("data") or {}).get("user")
+        if res.get("errors") or not user_data:
+            raise SystemExit(f"contribution query failed: {res.get('errors')}")
+        calendar = user_data["contributionsCollection"]["contributionCalendar"]
 
     with urllib.request.urlopen(user["avatar_url"] + "&s=200", timeout=30) as resp:
-        avatar = "data:image/png;base64," + base64.b64encode(resp.read()).decode()
+        avatar = (f"data:{resp.headers.get_content_type()};base64,"
+                  + base64.b64encode(resp.read()).decode())
 
     return {
         "followers": user["followers"],
