@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="236" viewBox="0 0 440 236">
+<svg xmlns="http://www.w3.org/2000/svg" width="458" height="254" viewBox="0 0 458 254">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0E2420"/><stop offset="1" stop-color="#08130F"/></linearGradient>
 </defs>
+<g transform="translate(9 9)">
 <rect width="440" height="236" rx="14" fill="url(#bg)"/>
 <rect x="0.5" y="0.5" width="439" height="235" rx="14" fill="none" stroke="#1F3A34"/>
 <circle cx="416.1" cy="37.4" r="0.5" fill="#FFFFFF" opacity="0.59"/>
@@ -42,4 +43,5 @@
 <rect x="100" y="195" width="90" height="24" rx="5" fill="#5FA04E" fill-opacity="0.16" stroke="#5FA04E" stroke-opacity="0.6"/><circle cx="112" cy="207" r="4.5" fill="#5FA04E"/><text x="123" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#E6F4EE">Node.js</text>
 <rect x="198" y="195" width="114" height="24" rx="5" fill="#4169E1" fill-opacity="0.16" stroke="#4169E1" stroke-opacity="0.6"/><circle cx="210" cy="207" r="4.5" fill="#4169E1"/><text x="221" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#E6F4EE">PostgreSQL</text>
 <rect x="320" y="195" width="74" height="24" rx="5" fill="#61DAFB" fill-opacity="0.16" stroke="#61DAFB" stroke-opacity="0.6"/><circle cx="332" cy="207" r="4.5" fill="#61DAFB"/><text x="343" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#E6F4EE">React</text>
+</g>
 </svg>

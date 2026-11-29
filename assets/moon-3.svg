@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="236" viewBox="0 0 440 236">
+<svg xmlns="http://www.w3.org/2000/svg" width="458" height="254" viewBox="0 0 458 254">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0E2420"/><stop offset="1" stop-color="#08130F"/></linearGradient>
 </defs>
+<g transform="translate(9 9)">
 <rect width="440" height="236" rx="14" fill="url(#bg)"/>
 <rect x="0.5" y="0.5" width="439" height="235" rx="14" fill="none" stroke="#1F3A34"/>
 <circle cx="401.8" cy="218.5" r="0.5" fill="#FFFFFF" opacity="0.26"/>
@@ -41,4 +42,5 @@
 <text x="24" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" letter-spacing="0.5" fill="#8AA39B" text-anchor="start">★ 0  ⑂ 0</text>
 <rect x="116" y="195" width="122" height="24" rx="5" fill="#D97757" fill-opacity="0.16" stroke="#D97757" stroke-opacity="0.6"/><circle cx="128" cy="207" r="4.5" fill="#D97757"/><text x="139" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#E6F4EE">Claude Code</text>
 <rect x="246" y="195" width="114" height="24" rx="5" fill="#8AA39B" fill-opacity="0.16" stroke="#8AA39B" stroke-opacity="0.6"/><circle cx="258" cy="207" r="4.5" fill="#8AA39B"/><text x="269" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#E6F4EE">Automation</text>
+</g>
 </svg>

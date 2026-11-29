@@ -79,6 +79,17 @@ TEXT, MUTED, SOFT = "#E6F4EE", "#8AA39B", "#B9CDC6"
 GOLD = "#F2C94C"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 SANS = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+PAD = 9  # transparent margin around every card
+EMAIL = "mdliad.se@gmail.com"
+GITHUB_MARK = (
+    "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49"
+    "-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 "
+    "1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59"
+    ".82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 "
+    "1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 "
+    "3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42"
+    "-3.58-8-8-8z"
+)
 # Dark outline that keeps labels readable when a moon passes behind them.
 HALO = f'stroke="{BG_BOTTOM}" stroke-width="3" paint-order="stroke"'
 
@@ -213,16 +224,18 @@ def abbr(name):
     return LANG_ABBR.get(name, name[:2])
 
 
-def frame(w, h, body, defs=""):
+def frame(w, h, body, defs="", radius=14):
+    """Card of w x h, surrounded by PAD of transparent margin so stacked cards get a gap."""
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-        f'viewBox="0 0 {w} {h}">\n<defs>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w + 2 * PAD}" height="{h + 2 * PAD}" '
+        f'viewBox="0 0 {w + 2 * PAD} {h + 2 * PAD}">\n<defs>\n'
         f'<linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">'
         f'<stop offset="0" stop-color="{BG_TOP}"/><stop offset="1" stop-color="{BG_BOTTOM}"/>'
         f"</linearGradient>\n{defs}</defs>\n"
-        f'<rect width="{w}" height="{h}" rx="14" fill="url(#bg)"/>\n'
-        f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="none" '
-        f'stroke="#1F3A34"/>\n{body}\n</svg>\n'
+        f'<g transform="translate({PAD} {PAD})">\n'
+        f'<rect width="{w}" height="{h}" rx="{radius}" fill="url(#bg)"/>\n'
+        f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="{radius}" fill="none" '
+        f'stroke="#1F3A34"/>\n{body}\n</g>\n</svg>\n'
     )
 
 
@@ -488,6 +501,40 @@ def orbit_card(data):
     return frame(w, h, "\n".join(body))
 
 
+def legend_card():
+    w, h = 900, 100
+    body = [
+        starfield(w, h, 30, seed=51),
+        label(40, 40, "LEGEND"),
+        f'<text x="40" y="74" font-family="{SANS}" font-size="17" fill="{SOFT}">'
+        "Planets are languages, moons are repositories, comets are my other projects. "
+        "Refreshed daily.</text>",
+    ]
+    return frame(w, h, "\n".join(body))
+
+
+def button(text, icon, width):
+    h = 56
+    body = [
+        starfield(width, h, 10, seed=60 + width),
+        f'<g transform="translate(24 {h / 2 - 11})">{icon}</g>',
+        f'<text x="58" y="{h / 2 + 5.5}" font-family="{MONO}" font-size="16" font-weight="700" '
+        f'fill="{TEXT}">{escape(text)}</text>',
+    ]
+    return frame(width, h, "\n".join(body), radius=h / 2)
+
+
+def contact_buttons():
+    github = f'<path d="{GITHUB_MARK}" fill="{GOLD}" transform="scale(1.375)"/>'
+    mail = (f'<rect x="0.5" y="2.5" width="23" height="17" rx="3" fill="none" stroke="{GOLD}" '
+            f'stroke-width="2"/><path d="M2 5 L12 12.5 L22 5" fill="none" stroke="{GOLD}" '
+            f'stroke-width="2" stroke-linejoin="round"/>')
+    return {
+        "contact-github.svg": button("GitHub", github, 170),
+        "contact-email.svg": button(EMAIL, mail, 300),
+    }
+
+
 def main():
     data = fetch()
     OUT.mkdir(exist_ok=True)
@@ -495,6 +542,8 @@ def main():
         "solar-system.svg": solar_system(data),
         "sun.svg": sun_card(data),
         "planets.svg": planets_card(data),
+        "legend.svg": legend_card(),
+        **contact_buttons(),
     }
     for i, project in enumerate(PROJECTS, start=1):
         files[f"moon-{i}.svg"] = moon_card(i, project)

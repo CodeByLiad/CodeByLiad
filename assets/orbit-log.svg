@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+<svg xmlns="http://www.w3.org/2000/svg" width="918" height="278" viewBox="0 0 918 278">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0E2420"/><stop offset="1" stop-color="#08130F"/></linearGradient>
 </defs>
+<g transform="translate(9 9)">
 <rect width="900" height="260" rx="14" fill="url(#bg)"/>
 <rect x="0.5" y="0.5" width="899" height="259" rx="14" fill="none" stroke="#1F3A34"/>
 <circle cx="344.3" cy="63.2" r="0.7" fill="#FFFFFF" opacity="0.75"/>
@@ -237,4 +238,5 @@
 <text x="590" y="177" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" font-weight="800" fill="#E6F4EE">5 days</text>
 <text x="590" y="204" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400" letter-spacing="2" fill="#8AA39B" text-anchor="start">REVOLUTIONS THIS YEAR</text>
 <text x="590" y="233" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" font-weight="800" fill="#E6F4EE">386</text>
+</g>
 </svg>

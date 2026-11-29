@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="236" viewBox="0 0 440 236">
+<svg xmlns="http://www.w3.org/2000/svg" width="458" height="254" viewBox="0 0 458 254">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0E2420"/><stop offset="1" stop-color="#08130F"/></linearGradient>
 </defs>
+<g transform="translate(9 9)">
 <rect width="440" height="236" rx="14" fill="url(#bg)"/>
 <rect x="0.5" y="0.5" width="439" height="235" rx="14" fill="none" stroke="#1F3A34"/>
 <circle cx="76.6" cy="160.5" r="0.9" fill="#FFFFFF" opacity="0.51"><animate attributeName="opacity" values="0.51;1;0.1;0.51" dur="4.4s" begin="-3.5s" repeatCount="indefinite"/></circle>
@@ -40,4 +41,5 @@
 <text x="24" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" fill="#B9CDC6">On-device AI, no ads, no trackers.</text>
 <text x="24" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" letter-spacing="0.5" fill="#8AA39B" text-anchor="start">★ 1  ⑂ 0</text>
 <rect x="116" y="195" width="82" height="24" rx="5" fill="#A97BFF" fill-opacity="0.16" stroke="#A97BFF" stroke-opacity="0.6"/><circle cx="128" cy="207" r="4.5" fill="#A97BFF"/><text x="139" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#E6F4EE">Kotlin</text>
+</g>
 </svg>

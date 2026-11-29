@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="74" viewBox="0 0 318 74">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0E2420"/><stop offset="1" stop-color="#08130F"/></linearGradient>
+</defs>
+<g transform="translate(9 9)">
+<rect width="300" height="56" rx="28.0" fill="url(#bg)"/>
+<rect x="0.5" y="0.5" width="299" height="55" rx="28.0" fill="none" stroke="#1F3A34"/>
+<circle cx="270.9" cy="19.5" r="0.5" fill="#FFFFFF" opacity="0.78"/>
+<circle cx="163.7" cy="14.2" r="0.7" fill="#FFFFFF" opacity="0.29"><animate attributeName="opacity" values="0.29;1;0.1;0.29" dur="4.3s" begin="-2.0s" repeatCount="indefinite"/></circle>
+<circle cx="161.8" cy="42.3" r="1.2" fill="#FFFFFF" opacity="0.75"/>
+<circle cx="193.7" cy="18.1" r="0.9" fill="#FFFFFF" opacity="0.36"/>
+<circle cx="223.3" cy="34.6" r="0.7" fill="#FFFFFF" opacity="0.78"/>
+<circle cx="40.2" cy="29.4" r="0.5" fill="#FFFFFF" opacity="0.44"/>
+<circle cx="52.0" cy="34.5" r="0.5" fill="#FFFFFF" opacity="0.26"/>
+<circle cx="28.7" cy="41.0" r="0.5" fill="#FFFFFF" opacity="0.69"><animate attributeName="opacity" values="0.69;1;0.1;0.69" dur="4.0s" begin="-3.5s" repeatCount="indefinite"/></circle>
+<circle cx="69.5" cy="10.1" r="1.2" fill="#FFFFFF" opacity="0.31"/>
+<circle cx="8.6" cy="31.1" r="1.2" fill="#FFFFFF" opacity="0.76"/>
+<g transform="translate(24 17.0)"><rect x="0.5" y="2.5" width="23" height="17" rx="3" fill="none" stroke="#F2C94C" stroke-width="2"/><path d="M2 5 L12 12.5 L22 5" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="58" y="33.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" font-weight="700" fill="#E6F4EE">mdliad.se@gmail.com</text>
+</g>
+</svg>
