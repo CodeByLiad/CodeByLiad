@@ -36,19 +36,6 @@
 
 <h2>Proof at a glance</h2>
 
-<div align="center">
-
-<table width="100%">
-<tr>
-<td width="25%" align="center"><strong>13</strong><br /><sub>Repositories</sub></td>
-<td width="25%" align="center"><strong>1</strong><br /><sub>Stars</sub></td>
-<td width="25%" align="center"><strong>383</strong><br /><sub>Contributions</sub></td>
-<td width="25%" align="center"><strong>0</strong><br /><sub>Followers</sub></td>
-</tr>
-</table>
-
-</div>
-
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stats?username=codebyliad&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F252982182%3Fu%3D925b7766a8f55352403627c9efea3acbc48e789b%26v%3D4&v=recruiter-stats-1&mode=light" />
