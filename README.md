@@ -2,7 +2,7 @@
 
 <img src="assets/solar-system.svg" width="100%" alt="Solar system: MD Liad as the sun, languages as orbiting planets, repositories as moons" />
 
-<p><sub><i>I am the sun; my languages are the planets and my projects their moons.</i></sub></p>
+<h3><i>I am the sun; my languages are the planets and my projects their moons.</i></h3>
 
 <img src="assets/sun.svg" width="100%" alt="MD Liad, junior developer, learning by building" />
 
@@ -17,6 +17,6 @@
 
 <p><a href="https://github.com/codebyliad">GitHub</a> &nbsp;·&nbsp; <a href="mailto:mdliad.se@gmail.com">mdliad.se@gmail.com</a></p>
 
-<p><sub>Planets are languages, moons are repositories, comets are shooting stars. Refreshed daily.</sub></p>
+<p>Planets are languages, moons are repositories, comets are my other projects. Refreshed daily.</p>
 
 </div>

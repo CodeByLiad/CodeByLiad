@@ -1,44 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="236" viewBox="0 0 440 236">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0E2420"/><stop offset="1" stop-color="#08130F"/></linearGradient>
 </defs>
-<rect width="440" height="200" rx="14" fill="url(#bg)"/>
-<rect x="0.5" y="0.5" width="439" height="199" rx="14" fill="none" stroke="#1F3A34"/>
-<circle cx="401.8" cy="184.3" r="0.5" fill="#FFFFFF" opacity="0.26"/>
-<circle cx="168.3" cy="73.3" r="0.7" fill="#FFFFFF" opacity="0.40"><animate attributeName="opacity" values="0.40;1;0.1;0.40" dur="3.9s" begin="-3.5s" repeatCount="indefinite"/></circle>
-<circle cx="51.3" cy="190.5" r="1.2" fill="#FFFFFF" opacity="0.48"/>
-<circle cx="320.2" cy="73.5" r="0.5" fill="#FFFFFF" opacity="0.36"><animate attributeName="opacity" values="0.36;1;0.1;0.36" dur="3.1s" begin="-0.5s" repeatCount="indefinite"/></circle>
-<circle cx="98.5" cy="144.2" r="0.9" fill="#FFFFFF" opacity="0.78"/>
-<circle cx="423.1" cy="113.7" r="1.2" fill="#FFFFFF" opacity="0.35"/>
-<circle cx="344.8" cy="133.0" r="0.7" fill="#FFFFFF" opacity="0.35"><animate attributeName="opacity" values="0.35;1;0.1;0.35" dur="3.0s" begin="-2.4s" repeatCount="indefinite"/></circle>
-<circle cx="89.7" cy="27.5" r="0.5" fill="#FFFFFF" opacity="0.48"/>
-<circle cx="408.4" cy="58.7" r="0.9" fill="#FFFFFF" opacity="0.31"/>
-<circle cx="238.0" cy="174.2" r="1.2" fill="#FFFFFF" opacity="0.55"/>
-<circle cx="51.9" cy="153.4" r="1.2" fill="#FFFFFF" opacity="0.38"/>
-<circle cx="399.2" cy="117.4" r="1.2" fill="#FFFFFF" opacity="0.34"/>
-<circle cx="29.9" cy="84.2" r="0.5" fill="#FFFFFF" opacity="0.34"><animate attributeName="opacity" values="0.34;1;0.1;0.34" dur="2.0s" begin="-0.5s" repeatCount="indefinite"/></circle>
-<circle cx="323.0" cy="16.7" r="1.2" fill="#FFFFFF" opacity="0.66"/>
-<circle cx="423.0" cy="76.9" r="0.7" fill="#FFFFFF" opacity="0.27"/>
-<circle cx="240.7" cy="147.9" r="1.2" fill="#FFFFFF" opacity="0.77"><animate attributeName="opacity" values="0.77;1;0.1;0.77" dur="2.3s" begin="-1.2s" repeatCount="indefinite"/></circle>
-<circle cx="78.6" cy="108.2" r="0.7" fill="#FFFFFF" opacity="0.39"/>
-<circle cx="391.6" cy="89.6" r="0.9" fill="#FFFFFF" opacity="0.61"/>
-<circle cx="76.7" cy="122.0" r="1.2" fill="#FFFFFF" opacity="0.29"/>
-<circle cx="390.2" cy="146.2" r="0.9" fill="#FFFFFF" opacity="0.48"/>
-<circle cx="374.3" cy="120.6" r="0.5" fill="#FFFFFF" opacity="0.70"><animate attributeName="opacity" values="0.70;1;0.1;0.70" dur="3.9s" begin="-1.3s" repeatCount="indefinite"/></circle>
-<circle cx="245.4" cy="163.0" r="0.7" fill="#FFFFFF" opacity="0.34"/>
-<circle cx="150.6" cy="135.4" r="0.5" fill="#FFFFFF" opacity="0.38"/>
-<circle cx="207.5" cy="90.5" r="0.9" fill="#FFFFFF" opacity="0.25"/>
-<circle cx="342.2" cy="32.7" r="1.2" fill="#FFFFFF" opacity="0.36"/>
-<circle cx="80.1" cy="90.5" r="1.2" fill="#FFFFFF" opacity="0.78"/>
-<circle cx="124.7" cy="118.3" r="0.7" fill="#FFFFFF" opacity="0.54"/>
-<circle cx="390.7" cy="22.2" r="0.5" fill="#FFFFFF" opacity="0.72"/>
-<text x="24" y="38" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="2.5" fill="#F2C94C" text-anchor="start">MOON 03</text>
+<rect width="440" height="236" rx="14" fill="url(#bg)"/>
+<rect x="0.5" y="0.5" width="439" height="235" rx="14" fill="none" stroke="#1F3A34"/>
+<circle cx="401.8" cy="218.5" r="0.5" fill="#FFFFFF" opacity="0.26"/>
+<circle cx="168.3" cy="86.2" r="0.7" fill="#FFFFFF" opacity="0.40"><animate attributeName="opacity" values="0.40;1;0.1;0.40" dur="3.9s" begin="-3.5s" repeatCount="indefinite"/></circle>
+<circle cx="51.3" cy="225.8" r="1.2" fill="#FFFFFF" opacity="0.48"/>
+<circle cx="320.2" cy="86.4" r="0.5" fill="#FFFFFF" opacity="0.36"><animate attributeName="opacity" values="0.36;1;0.1;0.36" dur="3.1s" begin="-0.5s" repeatCount="indefinite"/></circle>
+<circle cx="98.5" cy="170.7" r="0.9" fill="#FFFFFF" opacity="0.78"/>
+<circle cx="423.1" cy="134.3" r="1.2" fill="#FFFFFF" opacity="0.35"/>
+<circle cx="344.8" cy="157.4" r="0.7" fill="#FFFFFF" opacity="0.35"><animate attributeName="opacity" values="0.35;1;0.1;0.35" dur="3.0s" begin="-2.4s" repeatCount="indefinite"/></circle>
+<circle cx="89.7" cy="31.6" r="0.5" fill="#FFFFFF" opacity="0.48"/>
+<circle cx="408.4" cy="68.9" r="0.9" fill="#FFFFFF" opacity="0.31"/>
+<circle cx="238.0" cy="206.4" r="1.2" fill="#FFFFFF" opacity="0.55"/>
+<circle cx="51.9" cy="181.6" r="1.2" fill="#FFFFFF" opacity="0.38"/>
+<circle cx="399.2" cy="138.8" r="1.2" fill="#FFFFFF" opacity="0.34"/>
+<circle cx="29.9" cy="99.2" r="0.5" fill="#FFFFFF" opacity="0.34"><animate attributeName="opacity" values="0.34;1;0.1;0.34" dur="2.0s" begin="-0.5s" repeatCount="indefinite"/></circle>
+<circle cx="323.0" cy="18.7" r="1.2" fill="#FFFFFF" opacity="0.66"/>
+<circle cx="423.0" cy="90.4" r="0.7" fill="#FFFFFF" opacity="0.27"/>
+<circle cx="240.7" cy="175.1" r="1.2" fill="#FFFFFF" opacity="0.77"><animate attributeName="opacity" values="0.77;1;0.1;0.77" dur="2.3s" begin="-1.2s" repeatCount="indefinite"/></circle>
+<circle cx="78.6" cy="127.8" r="0.7" fill="#FFFFFF" opacity="0.39"/>
+<circle cx="391.6" cy="105.6" r="0.9" fill="#FFFFFF" opacity="0.61"/>
+<circle cx="76.7" cy="144.2" r="1.2" fill="#FFFFFF" opacity="0.29"/>
+<circle cx="390.2" cy="173.0" r="0.9" fill="#FFFFFF" opacity="0.48"/>
+<circle cx="374.3" cy="142.6" r="0.5" fill="#FFFFFF" opacity="0.70"><animate attributeName="opacity" values="0.70;1;0.1;0.70" dur="3.9s" begin="-1.3s" repeatCount="indefinite"/></circle>
+<circle cx="245.4" cy="193.1" r="0.7" fill="#FFFFFF" opacity="0.34"/>
+<circle cx="150.6" cy="160.2" r="0.5" fill="#FFFFFF" opacity="0.38"/>
+<circle cx="207.5" cy="106.7" r="0.9" fill="#FFFFFF" opacity="0.25"/>
+<circle cx="342.2" cy="37.8" r="1.2" fill="#FFFFFF" opacity="0.36"/>
+<circle cx="80.1" cy="106.6" r="1.2" fill="#FFFFFF" opacity="0.78"/>
+<circle cx="124.7" cy="139.8" r="0.7" fill="#FFFFFF" opacity="0.54"/>
+<circle cx="390.7" cy="25.4" r="0.5" fill="#FFFFFF" opacity="0.72"/>
+<text x="24" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="700" letter-spacing="2.5" fill="#F2C94C" text-anchor="start">MOON 03</text>
 <g transform="translate(404 33)"><circle r="8" fill="#A97BFF"/><ellipse rx="15" ry="4" fill="none" stroke="#C9B3FF" stroke-width="1.4" transform="rotate(-12)"/></g>
-<text x="24" y="72" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#E6F4EE">Spine</text>
-<text x="24" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#B9CDC6">A Claude Code plugin bringing disciplined,</text>
-<text x="24" y="119" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#B9CDC6">repeatable AI-assisted engineering workflows to any</text>
-<text x="24" y="138" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#B9CDC6">codebase: skills, subagents, slash commands…</text>
-<text x="24" y="178" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="400" letter-spacing="0.5" fill="#8AA39B" text-anchor="start">★ 0   ⑂ 0</text>
-<rect x="110" y="164" width="107" height="20" rx="4" fill="#D97757" fill-opacity="0.16" stroke="#D97757" stroke-opacity="0.6"/><circle cx="121" cy="174" r="4" fill="#D97757"/><text x="131" y="178" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#E6F4EE">Claude Code</text>
-<rect x="225" y="164" width="100" height="20" rx="4" fill="#8AA39B" fill-opacity="0.16" stroke="#8AA39B" stroke-opacity="0.6"/><circle cx="236" cy="174" r="4" fill="#8AA39B"/><text x="246" y="178" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#E6F4EE">Automation</text>
+<text x="24" y="80" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="23" font-weight="700" fill="#E6F4EE">Spine</text>
+<text x="24" y="112" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" fill="#B9CDC6">A Claude Code plugin bringing disciplined,</text>
+<text x="24" y="135" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" fill="#B9CDC6">repeatable AI-assisted engineering workflows</text>
+<text x="24" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" fill="#B9CDC6">to any codebase: skills, subagents, slash…</text>
+<text x="24" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" letter-spacing="0.5" fill="#8AA39B" text-anchor="start">★ 0  ⑂ 0</text>
+<rect x="116" y="195" width="122" height="24" rx="5" fill="#D97757" fill-opacity="0.16" stroke="#D97757" stroke-opacity="0.6"/><circle cx="128" cy="207" r="4.5" fill="#D97757"/><text x="139" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#E6F4EE">Claude Code</text>
+<rect x="246" y="195" width="114" height="24" rx="5" fill="#8AA39B" fill-opacity="0.16" stroke="#8AA39B" stroke-opacity="0.6"/><circle cx="258" cy="207" r="4.5" fill="#8AA39B"/><text x="269" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#E6F4EE">Automation</text>
 </svg>

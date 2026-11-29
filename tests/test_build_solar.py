@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from build_solar import assign_moons, streaks, wrap  # noqa: E402
+from build_solar import assign_moons, pick_comets, streaks, wrap  # noqa: E402
 
 
 def day(count):
@@ -51,6 +51,20 @@ class AssignMoonsTest(unittest.TestCase):
     def test_repos_without_planet_are_skipped(self):
         moons = assign_moons(["Kotlin"], self.repos, [])
         self.assertNotIn("script", sum(moons.values(), []))
+
+
+class PickCometsTest(unittest.TestCase):
+    def test_skips_moons_and_orders_by_recent_push(self):
+        repos = AssignMoonsTest.repos
+        comets = pick_comets(repos, taken=["Tidyra", "new-kt", "lockout"], limit=3)
+        self.assertEqual(comets, ["docs", "script", "old-kt"])
+
+    def test_featured_comes_first(self):
+        comets = pick_comets(AssignMoonsTest.repos, taken=[], limit=2, featured=["old-kt"])
+        self.assertEqual(comets, ["old-kt", "docs"])
+
+    def test_respects_limit(self):
+        self.assertEqual(len(pick_comets(AssignMoonsTest.repos, taken=[], limit=2)), 2)
 
 
 if __name__ == "__main__":

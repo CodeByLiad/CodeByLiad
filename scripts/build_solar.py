@@ -57,6 +57,8 @@ PROJECTS = [
     },
 ]
 FEATURED = [p["repo"] for p in PROJECTS if p["repo"]]
+# Public repos never shown as moons or comets (their code still counts toward languages).
+HIDDEN = {"wend", "wishplay", "wishplay-release"}
 
 LANG_COLORS = {
     "Kotlin": "#A97BFF", "Dart": "#00B4AB", "HTML": "#E34C26",
@@ -68,7 +70,7 @@ LANG_COLORS = {
     "Claude Code": "#D97757", "Automation": "#8AA39B",
 }
 LANG_ABBR = {
-    "Kotlin": "K", "Dart": "D", "HTML": "H", "TypeScript": "TS", "C++": "C+",
+    "Kotlin": "K", "Dart": "D", "HTML": "H", "TypeScript": "TS", "C++": "C++",
     "Shell": "$", "JavaScript": "JS", "Python": "Py", "CSS": "C",
 }
 
@@ -127,6 +129,16 @@ def assign_moons(planets, repos, featured, per_planet=2):
     return moons
 
 
+def pick_comets(repos, taken, limit=4, featured=()):
+    """Repos that are not moons become comets: featured first, then most recently pushed."""
+    taken = {name.lower() for name in taken}
+    rank = {name.lower(): i for i, name in enumerate(featured)}
+    rest = [r for r in repos if r["name"].lower() not in taken]
+    rest.sort(key=lambda r: r["pushed_at"], reverse=True)
+    rest.sort(key=lambda r: rank.get(r["name"].lower(), len(rank)))
+    return [r["name"] for r in rest[:limit]]
+
+
 # ---------------------------------------------------------------- data
 
 def api(url, body=None):
@@ -177,12 +189,15 @@ def fetch():
         avatar = (f"data:{resp.headers.get_content_type()};base64,"
                   + base64.b64encode(resp.read()).decode())
 
+    shown = [r for r in repos if r["name"].lower() not in HIDDEN]
+    moons = assign_moons([name for name, _ in langs], shown, FEATURED)
     return {
         "followers": user["followers"],
         "public_repos": user["public_repos"],
         "stars": sum(r["stargazers_count"] for r in repos),
         "langs": langs,
-        "moons": assign_moons([name for name, _ in langs], repos, FEATURED),
+        "moons": moons,
+        "comets": pick_comets(shown, sum(moons.values(), []), featured=FEATURED),
         "calendar": calendar,
         "avatar": avatar,
     }
@@ -230,11 +245,14 @@ def starfield(w, h, count, seed, twinkle=0.25):
     return "\n".join(out)
 
 
-def shooting_stars(specs):
-    """specs: (start_x, start_y, dx, dy, period_s, delay_s) per star."""
+def shooting_stars(specs, names):
+    """specs: (start_x, start_y, dx, dy, period_s, delay_s) per star; names label the stars."""
     defs, body = [], []
-    travel = 0.14  # share of the period the star is visible
+    travel = 0.3  # share of the period the star is visible
     for i, (x, y, dx, dy, period, delay) in enumerate(specs):
+        name = names[i] if i < len(names) else ""
+        tag = (f'<text x="-8" y="22" text-anchor="end" font-family="{MONO}" font-size="13" '
+               f'font-weight="700" fill="{TEXT}" {HALO}>{escape(name)}</text>' if name else "")
         angle = math.degrees(math.atan2(dy, dx))
         defs.append(
             f'<linearGradient id="tail{i}" x1="0" y1="0" x2="1" y2="0">'
@@ -250,8 +268,8 @@ def shooting_stars(specs):
             f'keyTimes="0;0.02;{travel * 0.7:.3f};{travel};1" dur="{period}s" '
             f'begin="{delay}s" repeatCount="indefinite"/>'
             f'<g transform="rotate({angle:.1f})">'
-            f'<rect x="-110" y="-0.8" width="110" height="1.6" rx="0.8" fill="url(#tail{i})"/>'
-            f'<circle r="1.8" fill="#FFFFFF"/></g></g>'
+            f'<rect x="-130" y="-1" width="130" height="2" rx="1" fill="url(#tail{i})"/>'
+            f'<circle r="2.4" fill="#FFFFFF"/></g>{tag}</g>'
         )
     return "\n".join(defs), "\n".join(body)
 
@@ -275,7 +293,7 @@ def avatar_circle(href, cx, cy, r, clip_id, ring=3):
     )
 
 
-def label(x, y, text, size=11, fill=GOLD, weight=700, spacing=2.5, anchor="start"):
+def label(x, y, text, size=13, fill=GOLD, weight=700, spacing=2.5, anchor="start"):
     return (f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="{size}" '
             f'font-weight="{weight}" letter-spacing="{spacing}" fill="{fill}" '
             f'text-anchor="{anchor}">{escape(text)}</text>')
@@ -284,8 +302,8 @@ def label(x, y, text, size=11, fill=GOLD, weight=700, spacing=2.5, anchor="start
 # ---------------------------------------------------------------- cards
 
 def solar_system(data):
-    w, h, cx, cy = 900, 500, 450, 250
-    rings = [100, 150, 200, 255, 315]
+    w, h, cx, cy = 760, 440, 380, 222
+    rings = [88, 132, 178, 228, 285]
     ratio = 0.4
     body = [starfield(w, h, 170, seed=7)]
 
@@ -293,49 +311,51 @@ def solar_system(data):
         body.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{rx * ratio:.1f}" fill="none" '
                     f'stroke="#9FD8C8" stroke-opacity="0.16" stroke-dasharray="3 5"/>')
     body.append(
-        f'<circle cx="{cx}" cy="{cy}" r="120" fill="url(#glow)">'
-        f'<animate attributeName="r" values="112;128;112" dur="5s" repeatCount="indefinite"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="110" fill="url(#glow)">'
+        f'<animate attributeName="r" values="102;118;102" dur="5s" repeatCount="indefinite"/>'
         f"</circle>"
     )
-    body.append(avatar_circle(data["avatar"], cx, cy, 34, "sun"))
+    body.append(avatar_circle(data["avatar"], cx, cy, 38, "sun"))
 
     for i, (name, share) in enumerate(data["langs"]):
         rx = rings[i]
         dur = 24 + i * 10
         phase = (i * 0.37 + 0.1) % 1
-        r = 7 + 13 * math.sqrt(share)
+        r = 12 + 12 * math.sqrt(share)
         moons = ""
         for j, moon in enumerate(data["moons"].get(name, [])):
-            d = r + 11 + j * 11
+            d = r + 14 + j * 14
             moons += (
                 f'<g><animateMotion path="{circle_path(d)}" dur="{6 + j * 3}s" '
                 f'begin="-{j * 2.5:.1f}s" repeatCount="indefinite"/>'
-                f'<circle r="2.8" fill="{TEXT}"/>'
-                f'<text x="5" y="-4" font-family="{MONO}" font-size="9" fill="{SOFT}" {HALO}>'
+                f'<circle r="3.4" fill="{TEXT}"/>'
+                f'<text x="6" y="-5" font-family="{MONO}" font-size="12" fill="{SOFT}" {HALO}>'
                 f'{escape(moon)}</text></g>'
             )
-        letter = (f'<text y="{r * 0.36:.1f}" text-anchor="middle" font-family="{SANS}" '
-                  f'font-size="{r * 0.95:.1f}" font-weight="800" fill="#FFFFFF">'
-                  f'{escape(abbr(name))}</text>' if r >= 11 else "")
+        mark = abbr(name)
+        size = r * {1: 0.95, 2: 0.72}.get(len(mark), 0.56)
+        letter = (f'<text y="{size * 0.36:.1f}" text-anchor="middle" font-family="{SANS}" '
+                  f'font-size="{size:.1f}" font-weight="800" fill="#FFFFFF">{escape(mark)}</text>')
         body.append(
             f'<g><animateMotion path="{ellipse_path(cx, cy, rx, rx * ratio)}" dur="{dur}s" '
             f'begin="-{dur * phase:.1f}s" repeatCount="indefinite"/>'
             f'<circle r="{r + 5:.1f}" fill="{color(name)}" opacity="0.18"/>'
             f'<circle r="{r:.1f}" fill="{color(name)}"/>'
             f'<circle r="{r:.1f}" fill="url(#shade)"/>{letter}{moons}'
-            f'<text y="{r + 15:.1f}" text-anchor="middle" font-family="{MONO}" font-size="10" '
+            f'<text y="{r + 19:.1f}" text-anchor="middle" font-family="{MONO}" font-size="13" '
             f'font-weight="700" fill="#D4E8E1" {HALO}>{escape(name)} {share * 100:.0f}%</text></g>'
         )
 
     tail_defs, tails = shooting_stars([
-        (-60, 40, 420, 230, 9, 1),
-        (380, -30, 360, 200, 13, 5),
-        (620, 20, 300, 170, 11, 8.5),
-    ])
+        (-80, 40, 380, 215, 12, 0.5),
+        (260, -40, 340, 190, 14, 4),
+        (470, 0, 300, 170, 13, 8),
+        (20, 220, 300, 170, 15, 11),
+    ], data["comets"])
     body.append(tails)
-    body.append(label(28, 34, f"SOLAR SYSTEM · @{LOGIN.upper()}", fill=TEXT))
-    body.append(label(w - 28, h - 22, "planets = languages · moons = repos · comets = shooting stars",
-                      size=10, fill=MUTED, weight=400, spacing=0.5, anchor="end"))
+    body.append(label(24, 34, f"SOLAR SYSTEM · @{LOGIN.upper()}", fill=TEXT))
+    body.append(label(w - 24, h - 18, "planets = languages · moons = repos · comets = projects",
+                      size=12, fill=MUTED, weight=400, spacing=0.5, anchor="end"))
 
     defs = (
         f'<radialGradient id="glow"><stop offset="0" stop-color="{GOLD}" stop-opacity="0.55"/>'
@@ -351,20 +371,20 @@ def solar_system(data):
 
 
 def sun_card(data):
-    w, h = 900, 210
+    w, h = 900, 236
     body = [
         starfield(w, h, 60, seed=11),
         label(40, 52, "THE SUN"),
-        f'<text x="40" y="98" font-family="{SANS}" font-size="34" font-weight="800" '
+        f'<text x="40" y="102" font-family="{SANS}" font-size="40" font-weight="800" '
         f'fill="{TEXT}">{escape(NAME)}</text>',
-        f'<text x="40" y="130" font-family="{SANS}" font-size="16" fill="{SOFT}">'
+        f'<text x="40" y="140" font-family="{SANS}" font-size="19" fill="{SOFT}">'
         f"{escape(TAGLINE)}</text>",
-        f'<text x="40" y="152" font-family="{SANS}" font-size="15" fill="{SOFT}">'
+        f'<text x="40" y="166" font-family="{SANS}" font-size="17" fill="{SOFT}">'
         f"{escape(ROLE)}</text>",
-        label(40, 182, f'{data["followers"]} followers · {data["public_repos"]} public repositories · '
-                       f'★ {data["stars"]} stars', size=12, fill=MUTED, weight=400, spacing=0.5),
-        '<circle cx="790" cy="105" r="84" fill="url(#glow)"/>',
-        avatar_circle(data["avatar"], 790, 105, 62, "me", ring=4),
+        label(40, 204, f'{data["followers"]} followers · {data["public_repos"]} public repositories · '
+                       f'★ {data["stars"]} stars', size=15, fill=MUTED, weight=400, spacing=0.5),
+        '<circle cx="790" cy="118" r="90" fill="url(#glow)"/>',
+        avatar_circle(data["avatar"], 790, 118, 68, "me", ring=4),
     ]
     defs = (f'<radialGradient id="glow"><stop offset="0.6" stop-color="{GOLD}" stop-opacity="0.35"/>'
             f'<stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>\n')
@@ -372,40 +392,40 @@ def sun_card(data):
 
 
 def chip(x, y, name):
-    width = 30 + len(name) * 7
+    width = 34 + len(name) * 8
     svg = (
-        f'<rect x="{x}" y="{y - 14}" width="{width}" height="20" rx="4" fill="{color(name)}" '
+        f'<rect x="{x}" y="{y - 17}" width="{width}" height="24" rx="5" fill="{color(name)}" '
         f'fill-opacity="0.16" stroke="{color(name)}" stroke-opacity="0.6"/>'
-        f'<circle cx="{x + 11}" cy="{y - 4}" r="4" fill="{color(name)}"/>'
-        f'<text x="{x + 21}" y="{y}" font-family="{MONO}" font-size="11" fill="{TEXT}">'
+        f'<circle cx="{x + 12}" cy="{y - 5}" r="4.5" fill="{color(name)}"/>'
+        f'<text x="{x + 23}" y="{y}" font-family="{MONO}" font-size="13" fill="{TEXT}">'
         f"{escape(name)}</text>"
     )
     return svg, width
 
 
 def moon_card(index, project):
-    w, h = 440, 200
+    w, h = 440, 236
     body = [
         starfield(w, h, 28, seed=20 + index),
-        label(24, 38, f"MOON {index:02d}"),
+        label(24, 40, f"MOON {index:02d}"),
         f'<g transform="translate(404 33)"><circle r="8" fill="#A97BFF"/>'
         f'<ellipse rx="15" ry="4" fill="none" stroke="#C9B3FF" stroke-width="1.4" '
         f'transform="rotate(-12)"/></g>',
-        f'<text x="24" y="72" font-family="{MONO}" font-size="18" font-weight="700" '
+        f'<text x="24" y="80" font-family="{MONO}" font-size="23" font-weight="700" '
         f'fill="{TEXT}">{escape(project["name"])}</text>',
     ]
-    for n, line in enumerate(wrap(project["description"], 52, 3)):
-        body.append(f'<text x="24" y="{100 + n * 19}" font-family="{SANS}" font-size="13" '
+    for n, line in enumerate(wrap(project["description"], 46, 3)):
+        body.append(f'<text x="24" y="{112 + n * 23}" font-family="{SANS}" font-size="15.5" '
                     f'fill="{SOFT}">{escape(line)}</text>')
 
-    x, y = 24, 178
+    x, y = 24, 212
     if project["stars"] is None:
         body.append(label(x, y, "private", fill=MUTED, weight=400, spacing=0.5))
-        x += 66
+        x += 76
     else:
-        body.append(label(x, y, f'★ {project["stars"]}   ⑂ {project["forks"]}',
+        body.append(label(x, y, f'★ {project["stars"]}  ⑂ {project["forks"]}',
                           fill=MUTED, weight=400, spacing=0.5))
-        x += 86
+        x += 92
     for tag in project["tags"]:
         svg, width = chip(x, y, tag)
         body.append(svg)
@@ -415,23 +435,23 @@ def moon_card(index, project):
 
 def planets_card(data):
     langs = data["langs"]
-    w, h = 900, 92 + 40 * len(langs)
+    w, h = 900, 100 + 46 * len(langs)
     top = max((share for _, share in langs), default=1)
     body = [starfield(w, h, 50, seed=31), label(40, 50, "PLANETS")]
     for i, (name, share) in enumerate(langs):
-        y = 92 + i * 40
+        y = 98 + i * 46
         bar = 470 * share / top
         body.append(
-            f'<rect x="40" y="{y - 13}" width="20" height="20" rx="5" fill="{color(name)}"/>'
-            f'<text x="50" y="{y + 1}" text-anchor="middle" font-family="{SANS}" font-size="9" '
+            f'<rect x="40" y="{y - 16}" width="26" height="26" rx="6" fill="{color(name)}"/>'
+            f'<text x="53" y="{y + 1.5}" text-anchor="middle" font-family="{SANS}" font-size="11" '
             f'font-weight="800" fill="#FFFFFF">{escape(abbr(name))}</text>'
-            f'<text x="72" y="{y + 2}" font-family="{SANS}" font-size="14" font-weight="600" '
+            f'<text x="80" y="{y + 3}" font-family="{SANS}" font-size="17" font-weight="600" '
             f'fill="{TEXT}">{escape(name)}</text>'
             f'<rect x="250" y="{y - 8}" width="470" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.08"/>'
             f'<rect x="250" y="{y - 8}" width="{bar:.1f}" height="10" rx="5" fill="{color(name)}">'
             f'<animate attributeName="width" from="0" to="{bar:.1f}" dur="1.4s" begin="{i * 0.15:.2f}s" '
             f'calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" fill="freeze"/></rect>'
-            + label(860, y + 2, f"{share * 100:.0f}%", size=12, fill=SOFT, weight=400,
+            + label(860, y + 3, f"{share * 100:.0f}%", size=15, fill=SOFT, weight=400,
                     spacing=0, anchor="end")
         )
     return frame(w, h, "\n".join(body))
@@ -439,16 +459,16 @@ def planets_card(data):
 
 def orbit_card(data):
     cal = data["calendar"]
-    w, h = 900, 240
+    w, h = 900, 260
     body = [starfield(w, h, 50, seed=41), label(40, 50, "ORBIT LOG · 26 WEEKS")]
     levels = {"NONE": "#1C2F2B", "FIRST_QUARTILE": "#24496B", "SECOND_QUARTILE": "#2F63A6",
               "THIRD_QUARTILE": "#5B8DEF", "FOURTH_QUARTILE": GOLD}
     for col, week in enumerate(cal["weeks"][-26:]):
         for day in week["contributionDays"]:
             row = dt.date.fromisoformat(day["date"]).isoweekday() % 7
-            x, y = 40 + col * 17, 74 + row * 17
+            x, y = 40 + col * 19, 78 + row * 22
             fill = levels.get(day["contributionLevel"], levels["NONE"])
-            cell = f'<rect x="{x}" y="{y}" width="13" height="13" rx="3" fill="{fill}"'
+            cell = f'<rect x="{x}" y="{y}" width="15" height="18" rx="3" fill="{fill}"'
             if day["contributionLevel"] != "NONE":
                 cell += (f'><animate attributeName="opacity" from="0" to="1" dur="0.5s" '
                          f'begin="{col * 0.04:.2f}s" fill="freeze"/></rect>')
@@ -461,9 +481,9 @@ def orbit_card(data):
              ("LONGEST ORBIT", f"{longest} day" + ("" if longest == 1 else "s")),
              ("REVOLUTIONS THIS YEAR", str(cal["totalContributions"]))]
     for i, (name, value) in enumerate(stats):
-        y = 88 + i * 50
-        body.append(label(560, y, name, size=10, fill=MUTED, weight=400, spacing=2))
-        body.append(f'<text x="560" y="{y + 24}" font-family="{SANS}" font-size="22" '
+        y = 92 + i * 56
+        body.append(label(590, y, name, size=12, fill=MUTED, weight=400, spacing=2))
+        body.append(f'<text x="590" y="{y + 29}" font-family="{SANS}" font-size="28" '
                     f'font-weight="800" fill="{TEXT}">{escape(value)}</text>')
     return frame(w, h, "\n".join(body))
 
