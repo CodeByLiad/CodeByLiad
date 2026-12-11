@@ -236,8 +236,9 @@
 <rect x="515" y="122" width="15" height="18" rx="3" fill="#1C2F2B"/>
 <rect x="515" y="144" width="15" height="18" rx="3" fill="#24496B"><animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="1.00s" fill="freeze"/></rect>
 <rect x="515" y="166" width="15" height="18" rx="3" fill="#1C2F2B"/>
+<rect x="515" y="188" width="15" height="18" rx="3" fill="#1C2F2B"/>
 <text x="590" y="92" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400" letter-spacing="2" fill="#8AA39B" text-anchor="start">DAYS IN ORBIT</text>
-<text x="590" y="121" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" font-weight="800" fill="#E6F4EE">1 day</text>
+<text x="590" y="121" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" font-weight="800" fill="#E6F4EE">0 days</text>
 <text x="590" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400" letter-spacing="2" fill="#8AA39B" text-anchor="start">LONGEST ORBIT</text>
 <text x="590" y="177" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" font-weight="800" fill="#E6F4EE">5 days</text>
 <text x="590" y="204" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400" letter-spacing="2" fill="#8AA39B" text-anchor="start">REVOLUTIONS THIS YEAR</text>
