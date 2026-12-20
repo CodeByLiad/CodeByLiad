@@ -81,6 +81,7 @@ MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 SANS = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
 PAD = 9  # transparent margin around every card
 EMAIL = "mdliad.se@gmail.com"
+PORTFOLIO_URL = "https://codebyliad.netlify.app"
 GITHUB_MARK = (
     "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49"
     "-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 "
@@ -529,8 +530,12 @@ def contact_buttons():
     mail = (f'<rect x="0.5" y="2.5" width="23" height="17" rx="3" fill="none" stroke="{GOLD}" '
             f'stroke-width="2"/><path d="M2 5 L12 12.5 L22 5" fill="none" stroke="{GOLD}" '
             f'stroke-width="2" stroke-linejoin="round"/>')
+    globe = (f'<circle cx="12" cy="11" r="10" fill="none" stroke="{GOLD}" stroke-width="2"/>'
+             f'<ellipse cx="12" cy="11" rx="4.5" ry="10" fill="none" stroke="{GOLD}" stroke-width="2"/>'
+             f'<path d="M2 11 H22" fill="none" stroke="{GOLD}" stroke-width="2"/>')
     return {
         "contact-github.svg": button("GitHub", github, 170),
+        "contact-portfolio.svg": button("Portfolio", globe, 190),
         "contact-email.svg": button(EMAIL, mail, 300),
     }
 

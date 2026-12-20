@@ -16,6 +16,7 @@
 <img src="assets/legend.svg" width="100%" alt="Planets are languages, moons are repositories, comets are my other projects. Refreshed daily." />
 
 <a href="https://github.com/codebyliad"><img src="assets/contact-github.svg" height="74" alt="GitHub" /></a>
+<a href="https://codebyliad.netlify.app"><img src="assets/contact-portfolio.svg" height="74" alt="Portfolio" /></a>
 <a href="mailto:mdliad.se@gmail.com"><img src="assets/contact-email.svg" height="74" alt="mdliad.se@gmail.com" /></a>
 
 </div>
